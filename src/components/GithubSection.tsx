@@ -114,10 +114,6 @@ function NowSpotlight({ reducedMotion }: { reducedMotion: boolean }) {
       />
 
       <div className="now-card__top">
-        <p className="now-card__status">
-          <span className="now-card__pulse" aria-hidden="true" />
-          NOW · 현재 운영 중
-        </p>
         <p className="now-card__role">{venture.title}</p>
       </div>
 

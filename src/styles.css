@@ -4241,7 +4241,6 @@ html, body {
   padding-right: 5rem;
 }
 
-.now-card__status,
 .now-card__role {
   display: inline-flex;
   align-items: center;
@@ -4257,11 +4256,6 @@ html, body {
   white-space: nowrap;
 }
 
-.now-card__status {
-  border: 1px solid rgba(85, 203, 163, 0.5);
-  color: var(--rt-mint);
-}
-
 .now-card__role {
   background: var(--rt-ivory);
   color: var(--rt-ink);
@@ -4271,7 +4265,6 @@ html, body {
   letter-spacing: 0;
 }
 
-.now-card__pulse,
 .hero-now__dot {
   position: relative;
   flex: none;
@@ -4281,7 +4274,6 @@ html, body {
   background: var(--rt-mint);
 }
 
-.now-card__pulse::after,
 .hero-now__dot::after {
   position: absolute;
   inset: 0;
@@ -4563,7 +4555,6 @@ html, body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .now-card__pulse::after,
   .hero-now__dot::after {
     animation: none;
   }
