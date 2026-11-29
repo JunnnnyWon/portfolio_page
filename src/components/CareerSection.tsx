@@ -15,6 +15,8 @@ type CareerSectionProps = {
 };
 
 const FEATURED_TITLES = [
+  "이천시 청년창업 아이디어 경진대회",
+  "ESG 경기강원 전문대연합 창업 아이디어 경진대회",
   "부산 ICT 이노베이션 해커톤",
   "대구 AI·빅데이터 해커톤",
   "중국 길림대 국제 게임잼",

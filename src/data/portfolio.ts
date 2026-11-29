@@ -46,11 +46,37 @@ export const sectionLabels: Record<SectionId, string> = {
   contact: "연락처",
 };
 
-export const roleHistory = [
-  { order: "01", label: "플랫폼 엔지니어", value: "레티클즈" },
-  { order: "02", label: "AI 엔지니어", value: "WonStudio" },
-  { order: "03", label: "재학중 (2024~)", value: "청강문화산업대" },
+export const roleHistory: {
+  order: string;
+  label: string;
+  value: string;
+  current?: boolean;
+}[] = [
+  { order: "01", label: "대표", value: "Re:Turn", current: true },
+  { order: "02", label: "플랫폼 엔지니어", value: "레티클즈" },
+  { order: "03", label: "AI 엔지니어", value: "WonStudio" },
+  { order: "04", label: "재학중 (2024~)", value: "청강문화산업대" },
 ];
+
+export const currentVenture = {
+  name: "Re:Turn",
+  title: "대표",
+  tagline: "Digital To Reality",
+  description:
+    "디지털 아이디어를 손에 잡히는 실물로 만드는 제작 팀 Re:Turn을 이끌고 있습니다. 3D 모델링부터 출력, 맞춤 제작까지 한 팀이 맡고, AI 3D 굿즈 제작 서비스 만듦을 직접 운영합니다.",
+  href: "https://re-turn.kr",
+  domain: "re-turn.kr",
+  facts: [
+    { label: "역할", value: "Re:Turn 대표" },
+    { label: "운영 서비스", value: "만듦 MANDEUM" },
+    { label: "하는 일", value: "3D Modeling · 3D Printing · Custom-Made" },
+  ],
+  service: {
+    name: "만듦",
+    href: "https://mandeum.world",
+    domain: "mandeum.world",
+  },
+};
 
 export const techStack = [
   "Unreal Engine",
@@ -85,7 +111,7 @@ export const profileModes: ProfileMode[] = [
       "새로운 기술을 익혀 구현 가능한 구조로 정리하고, 배포 가능한 결과물까지 만듭니다.",
     accent: "#9ec1ff",
     highlightedStacks: ["React", "Tailwind", "Three.js"],
-    highlightedRoles: ["01", "03"],
+    highlightedRoles: ["01", "02", "04"],
   },
   {
     id: "ai",
@@ -96,7 +122,7 @@ export const profileModes: ProfileMode[] = [
       "AI 실험을 데모에서 끝내지 않고 그래픽스·상호작용과 연결한 프로토타입으로 확장합니다.",
     accent: "#86a9ff",
     highlightedStacks: ["PyTorch", "TensorFlow", "C++ / CUDA"],
-    highlightedRoles: ["02", "03"],
+    highlightedRoles: ["01", "03", "04"],
   },
   {
     id: "ta",
@@ -107,7 +133,7 @@ export const profileModes: ProfileMode[] = [
       "언리얼 기반 시네마틱과 셰이더 작업에서 아트와 엔진 사이의 번역기 역할을 맡아왔습니다.",
     accent: "#78b8ff",
     highlightedStacks: ["Unreal Engine", "WebGL", "Three.js"],
-    highlightedRoles: ["01", "02"],
+    highlightedRoles: ["01", "02", "03"],
   },
 ];
 
@@ -211,6 +237,20 @@ export const supportPrograms = [
 ];
 
 export const awards = [
+  {
+    badge: "대상",
+    title: "이천시 청년창업 아이디어 경진대회",
+    year: 2026,
+    category: "business",
+    description: "AI 3D 맞춤 굿즈 제작 서비스 \"만듦\" 발표 (Re:Turn 대표).",
+  },
+  {
+    badge: "혁신상",
+    title: "ESG 경기강원 전문대연합 창업 아이디어 경진대회",
+    year: 2026,
+    category: "business",
+    description: "청강문화산업대학교 대표로 본선 진출, \"만듦\" 사업 아이디어 발표.",
+  },
   {
     badge: "총장상",
     title: "Unist 슈퍼컴퓨팅캠프",

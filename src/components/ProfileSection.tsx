@@ -176,15 +176,24 @@ export function ProfileSection({
               {roleHistory.map((item) => (
                 <article
                   key={item.order}
-                  className={
+                  className={[
+                    "profile-role",
                     activeMode.highlightedRoles.includes(item.order)
-                      ? "profile-role is-active"
-                      : "profile-role"
-                  }
+                      ? "is-active"
+                      : "",
+                    item.current ? "profile-role--current" : "",
+                  ]
+                    .filter(Boolean)
+                    .join(" ")}
                 >
                   <span className="profile-role__order">{item.order}</span>
                   <div className="profile-role__body">
-                    <small>{item.label}</small>
+                    <small>
+                      {item.current ? (
+                        <span className="profile-role__now">현</span>
+                      ) : null}
+                      {item.label}
+                    </small>
                     <strong>{item.value}</strong>
                   </div>
                 </article>

@@ -1,6 +1,7 @@
 import { motion } from "motion/react";
 import type { ReactNode } from "react";
 import {
+  currentVenture,
   operatingServices,
   showcaseRepos,
   supportPrograms,
@@ -92,6 +93,87 @@ function ProjectRow({
   );
 }
 
+function NowSpotlight({ reducedMotion }: { reducedMotion: boolean }) {
+  const venture = currentVenture;
+
+  return (
+    <motion.article
+      className="now-card"
+      aria-labelledby="now-card-title"
+      variants={fadeUp(28)}
+      initial={reducedMotion ? undefined : "hidden"}
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.2 }}
+    >
+      <div className="now-card__pattern" aria-hidden="true" />
+      <img
+        className="now-card__symbol"
+        src="/assets/return/symbol-dual.svg"
+        alt=""
+        aria-hidden="true"
+      />
+
+      <div className="now-card__top">
+        <p className="now-card__status">
+          <span className="now-card__pulse" aria-hidden="true" />
+          NOW · 현재 운영 중
+        </p>
+        <p className="now-card__role">{venture.title}</p>
+      </div>
+
+      <div className="now-card__brand">
+        <h3 id="now-card-title" className="now-card__title">
+          <img
+            className="now-card__logo"
+            src="/assets/return/logo-reversed.svg"
+            alt={venture.name}
+          />
+        </h3>
+        <p className="now-card__tagline">{venture.tagline}</p>
+      </div>
+
+      <p className="now-card__desc">{venture.description}</p>
+
+      <dl className="now-card__facts">
+        {venture.facts.map((fact) => (
+          <div key={fact.label} className="now-card__fact">
+            <dt>{fact.label}</dt>
+            <dd>{fact.value}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <div className="now-card__actions">
+        <a
+          className="now-card__cta"
+          href={venture.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${venture.name} 사이트 ${venture.domain} 열기`}
+        >
+          <span className="now-card__cta-label">사이트 바로가기</span>
+          <span className="now-card__cta-domain">{venture.domain}</span>
+          <span className="now-card__cta-arrow" aria-hidden="true">
+            ↗
+          </span>
+        </a>
+        <a
+          className="now-card__sub"
+          href={venture.service.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${venture.service.name} 서비스 ${venture.service.domain} 열기`}
+        >
+          <span>
+            {venture.service.name} · {venture.service.domain}
+          </span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </motion.article>
+  );
+}
+
 function ProjectGroup({
   label,
   count,
@@ -144,12 +226,14 @@ export function GithubSection({
             <h2>대표 저장소</h2>
           </motion.div>
           <motion.p variants={fadeUp(20)}>
-            실험을 작동하는 결과물로 옮긴 프로젝트와 실제로 배포·운영 중인 서비스를 기록합니다.
+            지금 대표로 운영 중인 Re:Turn과, 실험을 작동하는 결과물로 옮긴 프로젝트·배포 서비스를 기록합니다.
           </motion.p>
         </motion.div>
 
         <div className="projects-showcase">
           <div className="repo-showcase">
+            <NowSpotlight reducedMotion={reducedMotion} />
+
             <ProjectGroup
               label="배포 서비스"
               count="3 SERVICES"
