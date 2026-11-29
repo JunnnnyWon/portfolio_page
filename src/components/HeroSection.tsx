@@ -73,22 +73,6 @@ export function HeroSection({ progress: _progress, reducedMotion }: HeroSectionP
             AI 기술과 3D 엔진을 연결해, 실험을 사용자가 직접 체감하는 콘텐츠로
             구현합니다. <strong>조원준</strong>입니다.
           </motion.p>
-          <motion.a
-            className="hero-now"
-            href="https://re-turn.kr"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="현 Re:Turn 대표, 만듦 운영 중. re-turn.kr 열기"
-            variants={fadeUp(14)}
-          >
-            <span className="hero-now__dot" aria-hidden="true" />
-            <span className="hero-now__text">
-              현 <strong>Re:Turn</strong> 대표 · 만듦 운영 중
-            </span>
-            <span className="hero-now__arrow" aria-hidden="true">
-              ↗
-            </span>
-          </motion.a>
         </motion.div>
       </div>
     </section>

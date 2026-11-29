@@ -4191,7 +4191,6 @@ html, body {
 /* --- NOW: Re:Turn spotlight (brand tokens from ReTurn_웹에셋/code/tokens.css) --- */
 
 .now-card,
-.hero-now,
 .profile-role--current {
   --rt-ink: #1f1f1f;
   --rt-ivory: #f4f1e8;
@@ -4263,36 +4262,6 @@ html, body {
   font-size: 0.76rem;
   font-weight: 800;
   letter-spacing: 0;
-}
-
-.hero-now__dot {
-  position: relative;
-  flex: none;
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 50%;
-  background: var(--rt-mint);
-}
-
-.hero-now__dot::after {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: inherit;
-  animation: now-pulse 2.2s var(--ease-out) infinite;
-  content: "";
-}
-
-@keyframes now-pulse {
-  0% {
-    opacity: 0.7;
-    transform: scale(1);
-  }
-  70%,
-  100% {
-    opacity: 0;
-    transform: scale(3);
-  }
 }
 
 .now-card__brand {
@@ -4419,8 +4388,7 @@ html, body {
 }
 
 .now-card__cta:focus-visible,
-.now-card__sub:focus-visible,
-.hero-now:focus-visible {
+.now-card__sub:focus-visible {
   outline: 2px solid var(--rt-ivory);
   outline-offset: 3px;
 }
@@ -4491,50 +4459,6 @@ html, body {
   word-break: keep-all;
 }
 
-/* Hero status chip */
-
-.hero-now {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  max-width: 100%;
-  margin-top: 0.9rem;
-  padding: 0.5rem 0.85rem 0.5rem 0.75rem;
-  border: 1px solid rgba(244, 241, 232, 0.22);
-  border-radius: 999px;
-  background: rgba(31, 31, 31, 0.82);
-  color: var(--rt-ivory);
-  font-size: 0.82rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
-  white-space: nowrap;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  transition:
-    border-color 220ms var(--ease-out),
-    transform 220ms var(--ease-out);
-}
-
-.hero-now strong {
-  font-weight: 800;
-}
-
-.hero-now__arrow {
-  color: var(--rt-orange);
-  font-weight: 800;
-  transition: transform 220ms var(--ease-out);
-}
-
-.hero-now:hover {
-  border-color: var(--rt-orange);
-  transform: translateY(-1px);
-}
-
-.hero-now:hover .hero-now__arrow {
-  transform: translate(2px, -2px);
-}
-
 /* Profile: current role marker */
 
 .profile-role__now {
@@ -4555,14 +4479,8 @@ html, body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-now__dot::after {
-    animation: none;
-  }
-
   .now-card__cta,
-  .now-card__cta-arrow,
-  .hero-now,
-  .hero-now__arrow {
+  .now-card__cta-arrow {
     transition: none;
   }
 }
