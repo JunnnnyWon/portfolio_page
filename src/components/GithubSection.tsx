@@ -3,7 +3,6 @@ import type { ReactNode } from "react";
 import {
   currentVenture,
   operatingServices,
-  showcaseRepos,
   supportPrograms,
   type ShowcaseRepo,
 } from "../data/portfolio";
@@ -14,35 +13,19 @@ type GithubSectionProps = {
   reducedMotion: boolean;
 };
 
-function RepoLinks({ repo }: { repo: ShowcaseRepo }) {
+function RepoLink({ repo }: { repo: ShowcaseRepo }) {
   return (
     <div className="project-row__links">
-      {repo.homepage ? (
-        <a
-          href={repo.homepage}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={`project-row__link ${
-            repo.kind === "service" ? "project-row__link--service" : ""
-          }`}
-          aria-label={`${repo.name} 서비스 열기`}
-        >
-          <span>{repo.kind === "service" ? "서비스 열기" : "Live"}</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-      ) : null}
-      {repo.repoUrl ? (
-        <a
-          href={repo.repoUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="project-row__link project-row__link--muted"
-          aria-label={`${repo.name} GitHub 저장소 열기`}
-        >
-          <span>GitHub</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-      ) : null}
+      <a
+        href={repo.repoUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="project-row__link"
+        aria-label={`${repo.name} 깃허브 바로가기`}
+      >
+        <span>깃허브 바로가기</span>
+        <span aria-hidden="true">↗</span>
+      </a>
     </div>
   );
 }
@@ -50,11 +33,9 @@ function RepoLinks({ repo }: { repo: ShowcaseRepo }) {
 function ProjectRow({
   repo,
   reducedMotion,
-  variant,
 }: {
   repo: ShowcaseRepo;
   reducedMotion: boolean;
-  variant: "service" | "repository";
 }) {
   const stack = repo.stack?.filter(
     (item) => item.toLowerCase() !== repo.language?.toLowerCase(),
@@ -62,7 +43,7 @@ function ProjectRow({
 
   return (
     <motion.li
-      className={`project-row project-row--${variant}`}
+      className="project-row"
       variants={fadeUp(24)}
       whileHover={reducedMotion ? undefined : { x: 3 }}
       transition={quickTransition}
@@ -70,7 +51,7 @@ function ProjectRow({
       <div className="project-row__inner">
         <div className="project-row__body">
           <div className="project-row__eyebrow">
-            <span>{repo.context ?? repo.role}</span>
+            <span>{repo.context}</span>
           </div>
           <div className="project-row__title-line">
             <h3>{repo.name}</h3>
@@ -87,7 +68,7 @@ function ProjectRow({
             </div>
           ) : null}
         </div>
-        <RepoLinks repo={repo} />
+        <RepoLink repo={repo} />
       </div>
     </motion.li>
   );
@@ -219,10 +200,10 @@ export function GithubSection({
           viewport={{ once: true, amount: 0.35 }}
         >
           <motion.div className="career-stage__heading" variants={fadeUp(20)}>
-            <h2>대표 저장소</h2>
+            <h2>프로젝트</h2>
           </motion.div>
           <motion.p variants={fadeUp(20)}>
-            지금 대표로 운영 중인 Re:Turn과, 실험을 작동하는 결과물로 옮긴 프로젝트·배포 서비스를 기록합니다.
+            지금 대표로 운영 중인 Re:Turn과, 실험을 작동하는 결과물로 옮긴 서비스를 기록합니다.
           </motion.p>
         </motion.div>
 
@@ -232,7 +213,7 @@ export function GithubSection({
 
             <ProjectGroup
               label="배포 서비스"
-              count="3 SERVICES"
+              count={`${operatingServices.length} SERVICES`}
               reducedMotion={reducedMotion}
             >
               <motion.ol className="project-list" aria-label="배포 및 운영 중인 서비스 목록">
@@ -241,28 +222,8 @@ export function GithubSection({
                     key={repo.name}
                     repo={repo}
                     reducedMotion={reducedMotion}
-                    variant="service"
                   />
                 ))}
-              </motion.ol>
-            </ProjectGroup>
-
-            <ProjectGroup
-              label="대표 저장소"
-              count="4 REPOSITORIES"
-              reducedMotion={reducedMotion}
-            >
-              <motion.ol className="project-list" aria-label="대표 GitHub 저장소 목록">
-                {showcaseRepos
-                  .filter((repo) => repo.kind === "repository")
-                  .map((repo) => (
-                    <ProjectRow
-                      key={repo.name}
-                      repo={repo}
-                      reducedMotion={reducedMotion}
-                      variant="repository"
-                    />
-                  ))}
               </motion.ol>
             </ProjectGroup>
 

@@ -16,18 +16,13 @@ export type ProfileMode = {
   highlightedRoles: string[];
 };
 
-export type ProjectKind = "service" | "repository";
-
 export type ShowcaseRepo = {
   name: string;
   description: string;
-  repoUrl?: string;
-  homepage?: string;
-  kind: ProjectKind;
+  repoUrl: string;
   language?: string;
   stack?: string[];
-  role?: string;
-  context?: string;
+  context: string;
 };
 
 export const sectionOrder: SectionId[] = [
@@ -41,7 +36,7 @@ export const sectionOrder: SectionId[] = [
 export const sectionLabels: Record<SectionId, string> = {
   hero: "랜딩",
   profile: "프로필",
-  projects: "대표 저장소",
+  projects: "프로젝트",
   career: "경력",
   contact: "연락처",
 };
@@ -137,70 +132,14 @@ export const profileModes: ProfileMode[] = [
   },
 ];
 
-export const showcaseRepos: ShowcaseRepo[] = [
-  {
-    name: "Vibeton",
-    description:
-      "사진을 여름 휴가 테마의 키링 디자인으로 변환하고, 스티커와 각인 요소까지 편집하는 AI 이미지 서비스.",
-    repoUrl: "https://github.com/JunnnnyWon/JobKorea_Vibeton",
-    kind: "repository",
-    language: "TypeScript",
-    stack: ["React", "Express", "Gemini"],
-    role: "AI 이미지 편집",
-  },
-  {
-    name: "comfyui-modal",
-    description:
-      "Modal GPU 클라우드에서 ComfyUI를 자동 배포하고, 사이드바에서 모델 관리와 GPU 선택까지 처리하는 도구.",
-    repoUrl: "https://github.com/JunnnnyWon/comfyui-modal",
-    kind: "repository",
-    language: "Python",
-    stack: ["Python", "ComfyUI", "Modal"],
-    role: "GPU 워크플로",
-  },
-  {
-    name: "moido",
-    description:
-      "공유 장소를 함께 계획하는 협업형 지도 플래너. AI 기반 경로 추천을 지원한다.",
-    repoUrl: "https://github.com/JunnnnyWon/moido",
-    homepage: "https://moido-prototype.netlify.app",
-    kind: "service",
-    language: "TypeScript",
-    stack: ["TypeScript", "Maps", "AI"],
-    role: "Collaborative planner",
-    context: "공모전 프로젝트",
-  },
-  {
-    name: "style-expression-mvp",
-    description: "스타일 표현 기능을 검증하기 위한 웹 MVP 프로토타입.",
-    repoUrl: "https://github.com/JunnnnyWon/style-expression-mvp",
-    homepage: "https://style-expression-mvp.vercel.app",
-    kind: "repository",
-    language: "TypeScript",
-    stack: ["TypeScript", "React", "MVP"],
-    role: "웹 프로토타입",
-  },
-  {
-    name: "pixel-fourcut",
-    description: "픽셀 스타일 네컷 사진을 만드는 파이썬 도구.",
-    repoUrl: "https://github.com/JunnnnyWon/pixel-fourcut",
-    kind: "repository",
-    language: "Python",
-    stack: ["Python", "Pillow", "Image tool"],
-    role: "크리에이티브 유틸리티",
-  },
-];
-
 export const operatingServices: ShowcaseRepo[] = [
   {
     name: "Atlas",
     description:
       "웹소설과 게임과가 협업해 만든 웹소설 창작 도구. 한 줄 주제에서 작품 구조, 설정집, 원고 편집, 제출 자료까지 연결합니다.",
-    homepage: "https://atlas-novel.online",
-    kind: "service",
+    repoUrl: "https://github.com/JunnnnyWon/atlas-novel-studio",
     language: "TypeScript",
     stack: ["Next.js", "AI", "Story workspace"],
-    role: "소설 창작 도구",
     context: "전공 간 융복합 프로젝트",
   },
   {
@@ -208,23 +147,9 @@ export const operatingServices: ShowcaseRepo[] = [
     description:
       "함께 장소를 계획하고 공유하는 협업형 지도 플래너. 실제 배포된 프로토타입으로 장소 탐색과 일정 구성을 연결합니다.",
     repoUrl: "https://github.com/JunnnnyWon/moido",
-    homepage: "https://moido-prototype.netlify.app",
-    kind: "service",
     language: "TypeScript",
     stack: ["Maps", "AI", "Collaboration"],
-    role: "협업형 플래너",
     context: "공모전 프로젝트",
-  },
-  {
-    name: "만듦 MANDEUM",
-    description:
-      "사진·글·프리셋으로 시작해 AI 3D 생성부터 미리보기, 제작 요청과 출력까지 이어지는 나만의 3D 굿즈 제작 서비스.",
-    homepage: "https://mandeum.world",
-    kind: "service",
-    language: "TypeScript",
-    stack: ["Meshy AI", "3D", "Commerce"],
-    role: "3D 굿즈 제작 서비스",
-    context: "지원사업 운영 서비스",
   },
 ];
 
@@ -250,6 +175,13 @@ export const awards = [
     year: 2026,
     category: "business",
     description: "청강문화산업대학교 대표로 본선 진출, \"만듦\" 사업 아이디어 발표.",
+  },
+  {
+    badge: "장려상",
+    title: "예술문화창업 경진대회",
+    year: 2026,
+    category: "business",
+    description: "2026 예술문화창업 경진대회 장려상 수상.",
   },
   {
     badge: "총장상",
